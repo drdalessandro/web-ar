@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prevención Cardiovascular | EPA Bienestar IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E63946;
+            --primary-dark: #C62828;
+            --secondary: #457B9D;
+            --accent: #F4A261;
+            --bg-light: #F8FAFB;
+            --bg-white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-gray: #5A5A5A;
+            --text-light: #8E8E8E;
+            --border: #E5E7EB;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><path d="M0,500 Q250,400 500,500 T1000,500 L1000,1000 L0,1000 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            animation: slideDown 0.6s ease-out;
+        }
+        
+        .hero-badge::before {
+            content: '❤️';
+            font-size: 18px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            line-height: 1.6;
+            max-width: 600px;
+            opacity: 0.95;
+            margin-bottom: 40px;
+            animation: slideUp 0.8s ease-out 0.4s both;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 24px;
+            max-width: 700px;
+            animation: slideUp 0.8s ease-out 0.6s both;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Two Column Section */
+        .two-column-section {
+            padding: 80px 0;
+            background: var(--bg-white);
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+        
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .column-card {
+            background: var(--bg-light);
+            border-radius: 24px;
+            padding: 48px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .column-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(230, 57, 70, 0.12);
+        }
+        
+        .column-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+        
+        .column-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+        
+        .column-card p {
+            font-size: 16px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        
+        .checklist {
+            list-style: none;
+        }
+        
+        .checklist li {
+            padding: 12px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 16px;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist li::before {
+            content: '✓';
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        /* Features Grid */
+        .features-section {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            transform: translateY(-4px);
+        }
+        
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .feature-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .feature-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            font-size: 15px;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-list li::before {
+            content: '→';
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(230, 57, 70, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        
+        .cta-content p {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 18px 48px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(230, 57, 70, 0.3);
+        }
+        
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(230, 57, 70, 0.4);
+        }
+        
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .two-columns,
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .column-card,
+            .feature-card {
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    Bienestar con Datos
+                </div>
+                <h1>Prevención Cardiovascular<br>Basada en Evidencia</h1>
+                <p class="hero-subtitle">
+                    Plataforma mHealth que integra Life's Essential 8 con tecnología FHIR R4 para monitoreo continuo y prevención personalizada de enfermedades cardiovasculares.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">80%</span>
+                        <span class="stat-label">Prevención Posible</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Métricas Esenciales</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Monitoreo Continuo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prevención & Promoción -->
+    <section class="two-column-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Nuestro Enfoque</span>
+                <h2 class="section-title">Prevención y Promoción Integral</h2>
+                <p class="section-subtitle">
+                    Combinamos estrategias de prevención primaria con promoción activa de la salud, utilizando tecnología de vanguardia y evidencia científica para transformar tu salud cardiovascular.
+                </p>
+            </div>
+
+            <div class="two-columns">
+                <!-- Prevención -->
+                <div class="column-card">
+                    <div class="column-icon">🛡️</div>
+                    <h3>Prevención</h3>
+                    <p>Estrategias basadas en evidencia para detección temprana y control de factores de riesgo cardiovascular</p>
+                    <ul class="checklist">
+                        <li>Concientización sobre factores de riesgo personalizados</li>
+                        <li>Detección temprana mediante monitoreo continuo</li>
+                        <li>Control y tratamiento con seguimiento médico</li>
+                        <li>Alertas automáticas de hipertensión arterial</li>
+                    </ul>
+                </div>
+
+                <!-- Promoción -->
+                <div class="column-card">
+                    <div class="column-icon">💪</div>
+                    <h3>Promoción</h3>
+                    <p>Herramientas digitales para construcción de hábitos saludables y mejora continua del bienestar</p>
+                    <ul class="checklist">
+                        <li>Actividad física personalizada según Life's Essential 8</li>
+                        <li>Optimización de sueño reparador (7-9 horas)</li>
+                        <li>Medición de variables no invasivas con wearables</li>
+                        <li>Salud móvil con integración Apple Health / Google Fit</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features para Personas -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Para Personas</span>
+                <h2 class="section-title">Tu Portal de Salud Cardiovascular</h2>
+                <p class="section-subtitle">
+                    Acceso completo a tu información de salud con herramientas intuitivas de registro y seguimiento, todo compatible con estándares internacionales FHIR R4.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-number">1</div>
+                        <h4>Contenido Educativo</h4>
+                    </div>
+                    <ul class="feature-list">
+                        <li>Plan Bienestar 100 Días</li>
+                        <li>Life's Essential 8 personalizado</li>
+                        <li>Biblioteca de recursos sobre estilo de vida saludable</li>
+                        <li>Videos y guías interactivas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-number">2</div>
+                        <h4>Historia Clínica Digital</h4>
+                    </div>
+                    <ul class="feature-list">
+                        <li>Portal del paciente con acceso 24/7</li>
+                        <li>Visualización de resultados de laboratorio</li>
+                        <li>Historial de consultas y diagnósticos</li>
+                        <li>Descarga de informes en formato PDF</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-number">3</div>
+                        <h4>Registros de Salud</h4>
+                    </div>
+                    <ul class="feature-list">
+                        <li>Registro de horas de sueño y calidad</li>
+                        <li>Control de presión arterial con alertas inteligentes</li>
+                        <li>Seguimiento de hábitos alimentarios (MEPA)</li>
+                        <li>Diario de actividad física y ejercicio</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-number">4</div>
+                        <h4>Integración Wearables</h4>
+                    </div>
+                    <ul class="feature-list">
+                        <li>Sincronización automática con Apple Health</li>
+                        <li>Conexión con Google Fit para Android</li>
+                        <li>Importación de datos de actividad y sueño</li>
+                        <li>Dashboard unificado de métricas de salud</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features para Profesionales -->
+    <section class="two-column-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Para Profesionales</span>
+                <h2 class="section-title">Herramientas Clínicas Avanzadas</h2>
+                <p class="section-subtitle">
+                    Plataforma completa para cardiólogos con integración FHIR R4, gestión de pacientes y herramientas de evaluación basadas en evidencia científica.
+                </p>
+            </div>
+
+            <div class="two-columns">
+                <div class="column-card">
+                    <div class="column-icon">👨‍⚕️</div>
+                    <h3>Sistema de Gestión</h3>
+                    <p>Flujos de trabajo optimizados para atención cardiológica</p>
+                    <ul class="checklist">
+                        <li>Historia Clínica Electrónica (HCE) completa</li>
+                        <li>Calendario inteligente para gestión de turnos</li>
+                        <li>Formularios de signos vitales estandarizados</li>
+                        <li>Test de ansiedad GAD-7 integrado</li>
+                    </ul>
+                </div>
+
+                <div class="column-card">
+                    <div class="column-icon">📊</div>
+                    <h3>Interoperabilidad</h3>
+                    <p>Datos estructurados según estándares internacionales</p>
+                    <ul class="checklist">
+                        <li>Formato FHIR R4 para todos los recursos</li>
+                        <li>Integración con API de Medplum</li>
+                        <li>Exportación de datos para investigación</li>
+                        <li>Conectividad con sistemas de salud externos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Comienza tu Transformación Cardiovascular</h2>
+                <p>
+                    Únete a cientos de mujeres que ya están transformando su salud con nuestro enfoque basado en evidencia y tecnología de vanguardia.
+                </p>
+                <a href="mailto:hola@epa-bienestar.com" class="cta-button">
+                    Agenda tu Consulta Inicial
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

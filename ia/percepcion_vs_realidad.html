@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Brecha de Percepción en Salud Femenina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #9333ea;
+            --primary-dark: #7e22ce;
+            --primary-light: #a855f7;
+            --accent: #ec4899;
+            --bg: #faf5ff;
+            --text: #1e1b4b;
+            --text-light: #6b5b95;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 80px 0 60px;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: slideDown 0.8s ease-out 0.2s both;
+            box-shadow: 0 10px 30px rgba(147, 51, 234, 0.3);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideUp 0.8s ease-out 0.4s both;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 50px;
+            font-weight: 500;
+            animation: slideUp 0.8s ease-out 0.6s both;
+        }
+
+        /* Stats Grid */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 80px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(147, 51, 234, 0.15);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.2s; }
+        .stat-card:nth-child(2) { animation-delay: 0.4s; }
+        .stat-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(147, 51, 234, 0.25);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 15px;
+        }
+
+        .stat-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 25px;
+        }
+
+        /* Comparison Section */
+        .comparison-section {
+            background: white;
+            border-radius: 32px;
+            padding: 80px 60px;
+            margin: 80px 0;
+            box-shadow: 0 30px 80px rgba(147, 51, 234, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInScale 1s ease-out 0.8s both;
+        }
+
+        .comparison-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .comparison-column h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .comparison-column p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 35px;
+        }
+
+        /* Data Bars */
+        .data-item {
+            margin-bottom: 35px;
+            animation: slideInLeft 0.8s ease-out both;
+        }
+
+        .data-item:nth-child(1) { animation-delay: 1s; }
+        .data-item:nth-child(2) { animation-delay: 1.2s; }
+        .data-item:nth-child(3) { animation-delay: 1.4s; }
+
+        .data-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .data-label-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .data-label-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .data-bar-container {
+            height: 18px;
+            background: #f3e8ff;
+            border-radius: 50px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .data-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 50px;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3);
+        }
+
+        .data-bar.reality {
+            background: linear-gradient(90deg, var(--accent), #f472b6);
+        }
+
+        /* Heart SVG Decoration */
+        .heart-decoration {
+            position: absolute;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .heart-decoration.top-left {
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .heart-decoration.bottom-right {
+            bottom: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        /* Critical Message */
+        .critical-message {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 24px;
+            padding: 60px 50px;
+            text-align: center;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(147, 51, 234, 0.4);
+            animation: fadeInUp 1s ease-out 1.6s both;
+        }
+
+        .critical-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627 0l.83.828-1.415 1.415L51.8 0h2.827zM5.373 0l-.83.828L5.96 2.243 8.2 0H5.374zM48.97 0l3.657 3.657-1.414 1.414L46.143 0h2.828zM11.03 0L7.372 3.657 8.787 5.07 13.857 0H11.03zm32.284 0L49.8 6.485 48.384 7.9l-7.9-7.9h2.83zM16.686 0L10.2 6.485 11.616 7.9l7.9-7.9h-2.83zM22.344 0L13.858 8.485 15.272 9.9l9.9-9.9h-2.83zM27.03 0L17.03 10-15.87 11.414l11.414-11.414h2.828zm6.627 0L24.343 9.314 25.758 10.728 37.172 0H33.656zm6.628 0l-12.87 12.87 1.415 1.414L48.97 0h-2.828z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .critical-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .critical-message h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            position: relative;
+            z-index: 1;
+        }
+
+        .critical-message p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 0 40px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .footer strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .comparison-section {
+                padding: 50px 30px;
+            }
+
+            .critical-message {
+                padding: 40px 30px;
+            }
+        }
+
+        /* Loading Animation */
+        .data-bar {
+            width: 0 !important;
+        }
+
+        .data-bar.animate {
+            width: var(--width) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">FemTech | Salud Femenina</div>
+            <h1>La Brecha de Percepción</h1>
+            <p class="subtitle">
+                Una alarmante discrepancia entre lo que las mujeres perciben como su principal causa de muerte y la realidad estadística
+            </p>
+        </section>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-label">Percepción Dominante</div>
+                <div class="stat-title">Cáncer</div>
+                <div class="data-item">
+                    <div class="data-label">
+                        <span class="data-label-text">Cáncer en general</span>
+                        <span class="data-label-value">62%</span>
+                    </div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">
+                        <span class="data-label-text">Cáncer de mama</span>
+                        <span class="data-label-value">53.4%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Realidad Estadística (2020)</div>
+                <div class="stat-title">ECV</div>
+                <div class="data-item">
+                    <div class="data-label">
+                        <span class="data-label-text">Enfermedades cardiovasculares</span>
+                        <span class="data-label-value">27.3%</span>
+                    </div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">
+                        <span class="data-label-text">Cáncer</span>
+                        <span class="data-label-value">17.4%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">La Brecha</div>
+                <div class="stat-title">Crisis de Conciencia</div>
+                <p style="font-size: 1.1rem; color: var(--text-light); line-height: 1.8; margin-top: 20px;">
+                    Solo el <strong style="color: var(--primary); font-size: 1.3rem;">34.9%</strong> de las mujeres reconoce la ECV como su principal amenaza, cuando en realidad representa el <strong style="color: var(--accent); font-size: 1.3rem;">27.3%</strong> de las muertes
+                </p>
+            </div>
+        </div>
+
+        <!-- Comparison Section -->
+        <section class="comparison-section">
+            <!-- Decorative Hearts -->
+
+            <h2 class="section-title">Percepción vs Realidad</h2>
+            <p class="section-subtitle">
+                Existe una brecha crítica entre lo que las mujeres creen y lo que las estadísticas revelan
+            </p>
+
+            <div class="comparison-grid">
+                <!-- Perception Column -->
+                <div class="comparison-column">
+                    <h3>Lo que las mujeres creen</h3>
+                    <p>Principales causas de muerte percibidas</p>
+                    
+                    <div class="data-item">
+                        <div class="data-label">
+                            <span class="data-label-text">Cáncer</span>
+                            <span class="data-label-value">62%</span>
+                        </div>
+                        <div class="data-bar-container">
+                            <div class="data-bar" style="--width: 62%;" data-width="62"></div>
+                        </div>
+                    </div>
+
+                    <div class="data-item">
+                        <div class="data-label">
+                            <span class="data-label-text">Cáncer de mama</span>
+                            <span class="data-label-value">53.4%</span>
+                        </div>
+                        <div class="data-bar-container">
+                            <div class="data-bar" style="--width: 53.4%;" data-width="53.4"></div>
+                        </div>
+                    </div>
+
+                    <div class="data-item">
+                        <div class="data-label">
+                            <span class="data-label-text">Enfermedad cardiovascular</span>
+                            <span class="data-label-value">34.9%</span>
+                        </div>
+                        <div class="data-bar-container">
+                            <div class="data-bar" style="--width: 34.9%;" data-width="34.9"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reality Column -->
+                <div class="comparison-column">
+                    <h3>La realidad (2020)</h3>
+                    <p>Causas reales de muerte en mujeres</p>
+                    
+                    <div class="data-item">
+                        <div class="data-label">
+                            <span class="data-label-text">Enfermedad cardiovascular</span>
+                            <span class="data-label-value">27.3%</span>
+                        </div>
+                        <div class="data-bar-container">
+                            <div class="data-bar reality" style="--width: 90%;" data-width="90"></div>
+                        </div>
+                    </div>
+
+                    <div class="data-item">
+                        <div class="data-label">
+                            <span class="data-label-text">Cáncer</span>
+                            <span class="data-label-value">17.4%</span>
+                        </div>
+                        <div class="data-bar-container">
+                            <div class="data-bar reality" style="--width: 57.5%;" data-width="57.5"></div>
+                        </div>
+                    </div>
+
+                    <div class="data-item">
+                        <div class="data-label">
+                            <span class="data-label-text">Enfermedades respiratorias</span>
+                            <span class="data-label-value">15.3%</span>
+                        </div>
+                        <div class="data-bar-container">
+                            <div class="data-bar reality" style="--width: 50.6%;" data-width="50.6"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Critical Message -->
+        <section class="critical-message">
+            <h2>Las Enfermedades Cardiovasculares son la principal causa de muerte en la mujer</h2>
+            <p>
+                A pesar de que la enfermedad cardiovascular causa el <span class="highlight">27.3%</span> de las muertes en mujeres 
+                (casi el doble que el cáncer con 17.4%), solo el <span class="highlight">34.9%</span> de las encuestadas lo reconocía 
+                como su principal amenaza. Esta brecha de percepción es crítica porque afecta directamente 
+                <strong>la prevención y el tratamiento temprano</strong>.
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                Datos estadísticos basados en estudios de salud femenina (2020) · 
+                <strong>Es momento de cambiar la narrativa en salud cardiovascular femenina</strong>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Animate data bars on scroll
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bars = entry.target.querySelectorAll('.data-bar');
+                    bars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        bar.style.width = width + '%';
+                        bar.classList.add('animate');
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe comparison section
+        const comparisonSection = document.querySelector('.comparison-section');
+        if (comparisonSection) {
+            observer.observe(comparisonSection);
+        }
+
+        // Add smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>

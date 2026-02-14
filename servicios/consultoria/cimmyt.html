@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIMMYT & CGIAR - Promoción y Prevención de Salud</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f8fffe 0%, #e8f5e8 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .header-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .stats-hero {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            padding: 3rem 0;
+            margin: 2rem 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2e7d32;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            color: #2e7d32;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #4caf50;
+            padding-bottom: 0.5rem;
+        }
+
+        .demographic-viz {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .chart-container {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+
+        .bar {
+            background: linear-gradient(90deg, #4caf50, #66bb6a);
+            height: 30px;
+            margin: 8px 0;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            padding-left: 15px;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .risk-factors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .risk-card {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid #ff9800;
+            transition: transform 0.3s ease;
+        }
+
+        .risk-card:hover {
+            transform: scale(1.05);
+        }
+
+        .risk-title {
+            font-weight: bold;
+            color: #e65100;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .strategies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .strategy-card {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border-top: 4px solid #2e7d32;
+        }
+
+        .strategy-title {
+            color: #2e7d32;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .strategy-list {
+            list-style: none;
+        }
+
+        .strategy-list li {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .strategy-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .impact-number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #d32f2f;
+            text-align: center;
+            margin: 1rem 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .cta-button {
+            background: #ff9800;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 1rem;
+        }
+
+        .cta-button:hover {
+            background: #f57c00;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+        }
+
+        .prevention-stats {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border: 2px solid #ffc107;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+            margin: 1rem 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .demographic-viz {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content h1 {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>🌾 CIMMYT & CGIAR</h1>
+                <p>Programa Global de Promoción y Prevención de Salud | Enfoque en ENTs y Prevención de Lesiones</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="stats-hero">
+            <h2 style="text-align: center; color: #2e7d32; font-size: 2.5rem; margin-bottom: 2rem;">
+                📊 Datos Críticos Globales de ENTs
+            </h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number pulse">41M</span>
+                    <span class="stat-label">Muertes anuales por ENTs<br>(74% de todas las muertes)</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number pulse">17M</span>
+                    <span class="stat-label">Muertes prematuras<br>(antes de los 70 años)</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number pulse">80%</span>
+                    <span class="stat-label">ENTs completamente<br>PREVENIBLES</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number pulse">855</span>
+                    <span class="stat-label">Colaboradores CIMMYT<br>en riesgo potencial</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🎯 Nuestra Población CIMMYT & CGIAR</h2>
+            <div class="demographic-viz">
+                <div class="chart-container">
+                    <div class="chart-title">Distribución por Sexo (N=1.850)</div>
+                    Masculino<div class="bar" style="width: 64.4%;">64.4%</div>
+                    Femenino<div class="bar" style="width: 34.3%;">34.3%</div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">Distribución por Grupos de Edad</div>
+                    20-29<div class="bar" style="width: 17.6%;">17.6%</div>
+                    30-39<div class="bar" style="width: 33.9%;">33.9%</div>
+                    40-49<div class="bar" style="width: 29.2%;">29.2%</div>
+                    50-59+<div class="bar" style="width: 14.0%;">14.0%</div>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                ⚠️ <strong>Grupos de Alto Riesgo:</strong> 855 colaboradores (46.2%) están en los grupos de edad 40-69 años, donde las ENTs son más prevalentes.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🚨 Las 4 ENTs Principales que Debemos Prevenir</h2>
+            <div class="risk-factors">
+                <div class="risk-card">
+                    <div class="risk-title">💔Cardiovasculares</div>
+                    <div class="impact-number">17.9M</div>
+                    <p>muertes anuales globales<br><strong>Principal causa de muerte por ENTs</strong></p>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-title">🎗️ Cáncer</div>
+                    <div class="impact-number">10M</div>
+                    <p>muertes anuales globales<br><strong>Segunda causa principal</strong></p>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-title">🫁 Respiratorias</div>
+                    <div class="impact-number">4M</div>
+                    <p>muertes anuales globales<br><strong>Incluye asma y EPOC</strong></p>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-title">🩺 Diabetes</div>
+                    <div class="impact-number">2M+</div>
+                    <p>muertes anuales globales<br><strong>En rápido crecimiento</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🛡️ Estrategias Principales de Promoción de la Salud</h2>
+            <div class="strategies-grid">
+                <div class="strategy-card">
+                    <div class="strategy-title">1️⃣ Enfoque Integral CDC</div>
+                    <ul class="strategy-list">
+                        <li>Evaluación de necesidades poblacionales</li>
+                        <li>Planificación basada en evidencia</li>
+                        <li>Implementación coordinada</li>
+                        <li>Evaluación continua de impacto</li>
+                        <li>Integración con seguridad ocupacional</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <div class="strategy-title">2️⃣ Prevención de Factores de Riesgo</div>
+                    <ul class="strategy-list">
+                        <li>Programas antitabaco corporativos</li>
+                        <li>Promoción de actividad física</li>
+                        <li>Alimentación saludable en workplace</li>
+                        <li>Control del consumo de alcohol</li>
+                        <li>Mejora de calidad del aire</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <div class="strategy-title">3️⃣ Detección Temprana</div>
+                    <ul class="strategy-list">
+                        <li>Chequeos médicos periódicos</li>
+                        <li>Screening cardiovascular</li>
+                        <li>Detección temprana de cáncer</li>
+                        <li>Monitoreo de diabetes</li>
+                        <li>Evaluación de salud mental</li>
+                    </ul>
+                </div>
+                <div class="strategy-card">
+                    <div class="strategy-title">4️⃣ Ambiente Saludable</div>
+                    <ul class="strategy-list">
+                        <li>Políticas de workplace wellness</li>
+                        <li>Espacios libres de humo</li>
+                        <li>Opciones alimentarias saludables</li>
+                        <li>Facilidades para ejercicio</li>
+                        <li>Reducción del estrés laboral</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="prevention-stats">
+            <h2 style="color: #e65100; text-align: center; margin-bottom: 1.5rem;">
+                🎯 Impacto Potencial en CIMMYT
+            </h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" style="color: #e65100;">1.480</span>
+                    <span class="stat-label">Colaboradores que podrían beneficiarse de prevención de ENTs (80%)</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" style="color: #e65100;">555</span>
+                    <span class="stat-label">Colaboradores 40+ años requieren atención prioritaria</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" style="color: #e65100;">30%</span>
+                    <span class="stat-label">Reducción posible en riesgos de ENTs con intervención efectiva</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" style="color: #e65100;">$2B+</span>
+                    <span class="stat-label">Beneficios anuales estimados de programas similares (CDC)</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2 style="margin-bottom: 1rem;">🚀 ¡Actuemos Ahora!</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+                Implementemos un programa integral de promoción de la salud que pueda salvar vidas y mejorar la calidad de vida de nuestros 1.850 colaboradores globales.
+            </p>
+            <button class="cta-button">📋 Iniciar Evaluación de Necesidades</button>
+            <button class="cta-button">👥 Formar Comité de Salud</button>
+            <button class="cta-button">📊 Implementar Screening</button>
+        </section>
+
+        <section class="section">
+            <h2>📈 Próximos Pasos Recomendados</h2>
+            <div class="highlight">
+                <strong>Fase 1 (Mes 1-2):</strong> Evaluación basal de salud poblacional y identificación de factores de riesgo específicos en CIMMYT
+            </div>
+            <div class="highlight">
+                <strong>Fase 2 (Mes 3-4):</strong> Desarrollo de políticas y programas adaptados a nuestra población distribuida globalmente
+            </div>
+            <div class="highlight">
+                <strong>Fase 3 (Mes 5-6):</strong> Implementación piloto en 3 ubicaciones principales
+            </div>
+            <div class="highlight">
+                <strong>Fase 4 (Mes 7-12):</strong> Expansión global y evaluación de impacto
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Animación de contadores
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = counter.textContent;
+                const numericValue = parseInt(target.replace(/[^\d]/g, ''));
+                if (numericValue) {
+                    let current = 0;
+                    const increment = numericValue / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= numericValue) {
+                            current = numericValue;
+                            clearInterval(timer);
+                        }
+                        counter.textContent = target.replace(/\d+/, Math.floor(current).toLocaleString());
+                    }, 40);
+                }
+            });
+        }
+
+        // Efectos de hover interactivos
+        document.querySelectorAll('.strategy-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05) rotate(1deg)';
+                this.style.boxShadow = '0 15px 35px rgba(46, 125, 50, 0.2)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotate(0deg)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Botones CTA interactivos
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.innerHTML = '✅ ' + this.innerHTML.substring(2);
+                this.style.background = '#4caf50';
+                setTimeout(() => {
+                    this.innerHTML = this.innerHTML.substring(2);
+                    this.style.background = '#ff9800';
+                }, 2000);
+            });
+        });
+
+        // Inicializar animaciones cuando la página carga
+        window.addEventListener('load', () => {
+            setTimeout(animateCounters, 500);
+        });
+
+        // Animación de aparición al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section, .stats-hero').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

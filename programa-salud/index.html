@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa Salud</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: white;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .nav-menu {
+            display: flex;
+        }
+        
+        .nav-menu a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #0066cc;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-menu a:hover {
+            color: #003d7a;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: #0066cc;
+        }
+        
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #0066cc;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .main-content {
+            padding: 40px 0;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+        
+        .section p {
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #f9f9f9;
+            color: #666;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                z-index: 100;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu a {
+                margin: 15px 0;
+                font-size: 18px;
+                display: block;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"> <a href="/" class="logo"
+          ><img src="https://www.clubciudad.org.ar/sec/wp-content/uploads/2018/06/logo.png" alt="logo EPA-Bienestar-IA"
+        /></a></div>
+            <nav>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <div class="nav-menu">
+                    <a href="#psico">Psico Deportivo</a>
+                    <a href="#nutri">Nutri Deportiva</a>
+                    <a href="#kinesio">Kinesio Deportiva</a>
+                    <a href="#habitos">Hábitos</a>
+                </div>
+            </nav>
+        </header>
+        
+        <section class="hero">
+            <h1>Bienvenido a Programa Salud</h1>
+            <p>Un enfoque integral para tu bienestar físico y mental a través del deporte y los buenos hábitos.</p>
+        </section>
+        
+        <main class="main-content">
+            <section id="psico" class="section">
+                <h2>Psico Deportivo</h2>
+                <p>Nuestro programa de psicología deportiva te ayuda a desarrollar fortaleza mental, superar obstáculos psicológicos y mejorar tu rendimiento deportivo mediante técnicas probadas científicamente.</p>
+            <p><a href="psicologo-deportivo.html">Leer +</a></p>    
+            </section>
+            
+            <section id="nutri" class="section">
+                <h2>Nutri Deportiva</h2>
+                <p>La nutrición adecuada es esencial para optimizar el rendimiento deportivo. Nuestros especialistas te brindan planes de alimentación personalizados para tu tipo de actividad física y objetivos específicos.</p>
+            </section>
+            
+            <section id="kinesio" class="section">
+                <h2>Kinesio Deportiva</h2>
+                <p>La kinesiología deportiva se enfoca en la prevención, tratamiento y rehabilitación de lesiones relacionadas con la actividad física, ayudándote a mantener un cuerpo saludable y funcional.</p>
+            </section>
+            
+            <section id="habitos" class="section">
+                <h2>Hábitos</h2>
+                <p>Desarrollar hábitos saludables es fundamental para el éxito a largo plazo. Te ayudamos a crear rutinas sostenibles que mejoran tu bienestar general y rendimiento deportivo día a día.</p>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 Programa Salud. Derechos reservados.</p>
+        </footer>
+    </div>
+    
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+        
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+        
+        document.querySelectorAll(".nav-menu a").forEach(n => n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }));
+    </script>
+</body>
+</html>

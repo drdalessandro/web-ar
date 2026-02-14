@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPA Bienestar IA - Planes de Cuidado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f8fbff 0%, #e8f4f8 100%);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .header .tagline {
+            font-style: italic;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+
+        .main-content {
+            padding: 3rem 0;
+        }
+
+        .section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid #e8f4f8;
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #3498db;
+            display: inline-block;
+        }
+
+        .section h3 {
+            color: #2a5298;
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .component-card {
+            background: linear-gradient(135deg, #f8fbff 0%, #e8f4f8 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #3498db;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .component-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.2);
+        }
+
+        .component-card h4 {
+            color: #1e3c72;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .component-card p {
+            color: #5a6c7d;
+            font-size: 0.95rem;
+        }
+
+        .personas-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .personas-section h2 {
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.3);
+        }
+
+        .persona-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .persona-card {
+            background: rgba(255,255,255,0.15);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .persona-card h4 {
+            color: #ffffff;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .care-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .care-table th {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .care-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e8f4f8;
+            color: #2c3e50;
+        }
+
+        .care-table tr:hover {
+            background: #f8fbff;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #3498db 0%, #2a5298 100%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-left: 60px;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #3498db;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -47px;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: #3498db;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #3498db;
+        }
+
+        .timeline-item h4 {
+            color: #1e3c72;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .period {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1rem;
+            border: none;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin: 1rem;
+        }
+
+        .cta-button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .footer {
+            background: #1a252f;
+            color: #bdc3c7;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .epa-badge {
+            background: linear-gradient(135deg, #3498db 0%, #2a5298 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+            .persona-cards {
+                grid-template-columns: 1fr;
+            }
+            .timeline-item {
+                margin-left: 40px;
+            }
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item::before {
+                left: -37px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>EPA Bienestar IA</h1>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="section">
+                <h2>¿Qué es un Plan de Cuidado?</h2>
+                <p>Un plan de cuidado es una síntesis de todos los planes de atención producidos por usted y sus proveedores para gestionar su salud día a día. Sirve como un marco conceptual continuo compartido por todos los miembros de su equipo de atención para guiar su cuidado.</p>
+                
+                <div class="epa-badge">🔗 Interoperabilidad FHIR R4</div>
+                <div class="epa-badge">🧠 Clinical Decision Support</div>
+                <div class="epa-badge">📊 Basado en Datos</div>
+            </section>
+
+            <section class="section">
+                <h2>Componentes Universales de un Plan de Cuidado</h2>
+                <div class="components-grid">
+                    <div class="component-card">
+                        <h4>📋 Resumen del Paciente</h4>
+                        <p>El historial resumido incluye información básica como demografía (nombre, edad, información de contacto, creencias étnicas o religiosas), métricas de salud (peso, presión arterial, etc.), alergias o medicamentos y terapias.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4>⚕️Promoción de Salud</h4>
+                        <p>Pueden incluir una variedad de problemas como médicos, quirúrgicos, conductuales, cognitivos, del estado de ánimo, factores ambientales, financieros y más.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4>🎯 Objetivos</h4>
+                        <p>Los objetivos se utilizan para medir el progreso. Dan dirección a un plan de cuidado y son el primer indicador del camino que un paciente está tomando para optimizar su salud.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4>📝 Instrucciones e Intervenciones</h4>
+                        <p>Información o direcciones dadas a usted y a sus otros proveedores. Las intervenciones son acciones tomadas, más a menudo por usted, para trabajar hacia el logro de los objetivos del plan de cuidado.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4>🔄 Revisión</h4>
+                        <p>Usted y su proveedor evalúan la efectividad del plan de cuidado y hacen ajustes donde sea apropiado.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4>👥 Equipo de Cuidado</h4>
+                        <p>Su equipo de cuidado es todo aquel que gestiona o proporciona cuidado, incluyéndose usted mismo. Profesionales médicos, enfermeras, trabajadores sociales y cuidadores son solo algunos ejemplos.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="personas-section">
+                <h2>🧑‍🤝‍🧑 Ejemplos Personalizados de Planes de Cuidado</h2>
+                <p>Explore cómo el plan de cuidado cambia según diferentes factores a través de tres individuos representativos:</p>
+                
+                <div class="persona-cards">
+                    <div class="persona-card">
+                        <h4>👧 Isabella - 13 años</h4>
+                        <p><strong>Perfil:</strong> Estudiante activa de 7º grado, juega fútbol y toca la flauta. Come bocadillos durante el día y no le gusta mucho la carne.</p>
+                        <p><strong>Equipo de Cuidado:</strong> Mamá, Papá, Pediatra, Entrenador</p>
+                        <p><strong>Enfoque Principal:</strong> Desarrollo de hábitos saludables, nutrición equilibrada, actividad física regular y gestión del tiempo de pantalla.</p>
+                    </div>
+                    <div class="persona-card">
+                        <h4>👨‍💼 Reggie - 35 años</h4>
+                        <p><strong>Perfil:</strong> Contador exitoso en Boston, trabaja 8am-6pm, disfruta los videojuegos y ocasionalmente sale a beber. Los fines de semana nada o camina con su labradoodle.</p>
+                        <p><strong>Equipo de Cuidado:</strong> Médico de Atención Primaria, Novio, Madre, Amigos</p>
+                        <p><strong>Enfoque Principal:</strong> Dieta basada en plantas, reducir sedentarismo, manejo del estrés y salud sexual.</p>
+                    </div>
+                    <div class="persona-card">
+                        <h4>👵 Donna - 68 años</h4>
+                        <p><strong>Perfil:</strong> Empleada bancaria jubilada en Chicago, disfruta crucigramas y ver TV. Se siente aislada y sufre dolor crónico de cuello por estar sentada mucho tiempo.</p>
+                        <p><strong>Equipo de Cuidado:</strong> Médico de Atención Primaria, Hija, Esposo, Vecino</p>
+                        <p><strong>Enfoque Principal:</strong> Aumentar actividad física, interacción social, manejo del dolor y nutrición mejorada.</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="section">
+                <h2>Ejemplo de Plan de Cuidado Estructurado</h2>
+                <h3>🥗 Área: Nutrición</h3>
+                <table class="care-table">
+                    <thead>
+                        <tr>
+                            <th>Objetivos</th>
+                            <th>Instrucciones e Intervenciones</th>
+                            <th>Revisión</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Desarrollar y mantener hábitos alimentarios saludables</td>
+                            <td>Desayunar todos los días para impulsar el metabolismo del cuerpo, mejorar la energía y el estado de alerta, y reducir el riesgo de obesidad</td>
+                            <td>Revisar los hábitos alimentarios en el próximo chequeo</td>
+                        </tr>
+                        <tr>
+                            <td>Promover la fuerza y el crecimiento óseo</td>
+                            <td>Obtener 4 porciones de calcio todos los días para el crecimiento y la fuerza ósea. Consumir leche enriquecida con vitamina D, huevos y pescados grasos como el salmón</td>
+                            <td>Evaluar cualquier barrera para la adherencia al plan nutricional</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="section">
+                <h2>Historia de los Planes de Cuidado</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="period">31 a.C. - Siglo XV</div>
+                        <h4>Medicina Reactiva</h4>
+                        <p>Gran parte de la historia médica se centró en la atención reactiva, en lugar de tomar medidas preventivas para la salud del individuo. En la Edad Media especialmente, la idea de atención preventiva también podría haberse visto frenada por las explicaciones de fenómenos médicos conectados con la espiritualidad y los sistemas de creencias religiosas.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="period">Siglos VI - XIX</div>
+                        <h4>Transición Científica</h4>
+                        <p>El siglo XVI al XIX fue un período de gran descubrimiento científico, llevando a la transición de explicaciones sobrenaturales a explicaciones naturales para la enfermedad y la dolencia. Las personas comenzaron a ver la enfermedad como algo que eventualmente podría ser erradicado.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="period">Década de 1930</div>
+                        <h4>Planes de Enfermería</h4>
+                        <p>Los años 30 marcaron la entrada de planes de cuidado clínicamente dirigidos en el campo de la enfermería. Cuando las estancias en el hospital eran más largas, había tiempo para implementar planes escritos.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="period">Década de 1970</div>
+                        <h4>Planificación de Vida</h4>
+                        <p>Hubo muchos campos involucrados en el surgimiento de la planificación de cuidados de por vida durante este tiempo. Los principios convergentes de los campos del análisis experimental del comportamiento, psicología del desarrollo y gestión de casos establecieron factores de planificación de cuidados de por vida.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="period">Década de 2000</div>
+                        <h4>Era Digital</h4>
+                        <p>Tanto los planes de cuidado basados en papel como los basados en tecnología digital estaban siendo utilizados regularmente por pacientes y sus proveedores de cuidado. Una proliferación de planes de cuidado basados en tecnología digital también comenzó a tomar fuerza en años posteriores.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="period">Actualidad</div>
+                        <h4>Cuidado Basado en Calidad</h4>
+                        <p>Los sistemas de salud han hecho la transición hacia prácticas más basadas en calidad, priorizando la atención consistente y preventiva facilitada por planes de cuidado accesibles para el paciente. Esto ha fomentado el crecimiento de servicios de planificación de cuidado digital que ayudan en la gestión de cuidados crónicos.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="cta-section">
+                <h2>🚀 EPA Bienestar IA - Su Socio en Salud Digital</h2>
+                <p>Transformamos la atención médica a través de experiencias personales ágiles y tecnología de vanguardia. Nuestros planes de cuidado están construidos sobre estándares de interoperabilidad FHIR R4 y utilizan inteligencia artificial para proporcionar recomendaciones personalizadas y accionables.</p>
+                
+                <div style="margin: 2rem 0;">
+                    <div class="epa-badge">⚡ Experiencias Personales Ágiles</div>
+                    <div class="epa-badge">🔗 Interoperabilidad FHIR R4</div>
+                    <div class="epa-badge">🧠 Clinical Decision Support</div>
+                    <div class="epa-badge">🌐 Internet of Medical Things</div>
+                    <div class="epa-badge">📋 SNOMED-CT, LOINC</div>
+                </div>
+                
+                <a href="#contacto" class="cta-button">Comenzar su Plan de Cuidado</a>
+                <a href="#servicios" class="cta-button">Conocer Nuestros Servicios</a>
+            </div>
+
+            <section class="section">
+                <h2>🎯 Nuestro Enfoque Especializado</h2>
+                <div class="components-grid">
+                    <div class="component-card">
+                        <h4>🏥 Enfermedades No Transmisibles (ENT)</h4>
+                        <p>Enfoque especializado en diabetes, hipertensión, enfermedades cardiovasculares y otras ENT que afectan a millones de personas mundialmente.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4>🧠 Salud Mental</h4>
+                        <p>Planes de cuidado integrales para ansiedad, depresión, estrés y otros desafíos de salud mental, con herramientas de monitoreo y soporte continuo.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4>📱 Autogestión Digital</h4>
+                        <p>Plataformas intuitivas que permiten a los pacientes gestionar sus planes de cuidado, hacer seguimiento de objetivos y comunicarse con su equipo de salud.</p>
+                    </div>
+                    <div class="component-card">
+                        <h4>📊 Ciencia de Datos</h4>
+                        <p>Utilizamos análisis avanzados y machine learning para personalizar planes de cuidado basados en evidencia científica y datos poblacionales.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p><strong>EPA Bienestar IA</strong> - Experiencias Personales Ágiles en Salud Digital</p>
+            <p>Información ultra-personalizada y accionable bajo estándares en Salud Digital</p>
+            <p>🔗 Interoperabilidad FHIR R4 | 🧠 Clinical Decision Support | 🌐 IoMT | 📋 SNOMED-CT, LOINC</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                Juntos afectamos más del 80% de la población mundial con ENT y Salud Mental
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

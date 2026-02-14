@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa MUJER - Tu Salud en Cada Etapa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5f7 100%);
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+            text-align: center;
+            border-left: 5px solid #ff6b9d;
+        }
+
+        .intro p {
+            font-size: 1.1em;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .intro strong {
+            color: #c44569;
+        }
+
+        .group-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .group-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .group-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .group-a::before {
+            background: linear-gradient(90deg, #a8e6cf 0%, #56ccf2 100%);
+        }
+
+        .group-b::before {
+            background: linear-gradient(90deg, #ffa8c5 0%, #ff6b9d 100%);
+        }
+
+        .group-c::before {
+            background: linear-gradient(90deg, #d4a5f9 0%, #9b6bcc 100%);
+        }
+
+        .group-d::before {
+            background: linear-gradient(90deg, #ffd89b 0%, #ff9a56 100%);
+        }
+
+        .group-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .group-icon {
+            font-size: 3.5em;
+            margin-right: 20px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .group-title {
+            flex: 1;
+        }
+
+        .group-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .group-subtitle {
+            color: #7f8c8d;
+            font-size: 0.95em;
+            font-weight: 400;
+        }
+
+        .section {
+            margin: 30px 0;
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            color: #c44569;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, #ff6b9d, #c44569);
+            margin-right: 12px;
+            border-radius: 2px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding: 12px 0 12px 35px;
+            position: relative;
+            color: #555;
+            font-size: 0.98em;
+        }
+
+        li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b9d;
+            font-weight: bold;
+            font-size: 1.2em;
+            background: rgba(255, 107, 157, 0.1);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+        }
+
+        .tech-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 15px;
+            border-left: 4px solid #ff6b9d;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: linear-gradient(135deg, #fff5f7 0%, #fff 100%);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.1);
+        }
+
+        .tech-item::before {
+            content: attr(data-emoji);
+            font-size: 1.8em;
+            margin-right: 15px;
+            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.1));
+        }
+
+        .tech-list {
+            padding-left: 0;
+        }
+
+        .tech-list li {
+            padding: 0;
+        }
+
+        .tech-list li::before {
+            content: none;
+        }
+
+        .tech-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .tech-description {
+            color: #7f8c8d;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1.1em;
+            }
+
+            .group-card {
+                padding: 25px;
+            }
+
+            .group-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .group-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .group-title h2 {
+                font-size: 1.6em;
+            }
+
+            .tech-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 60px;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px;
+            color: white;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .badge-fhir {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Salud Cardiovascular en Cada Etapa de tu Vida</h1>
+        <div class="subtitle"><b>Programa MUJER</b><br />Tecnología al Servicio de la Salud y Bienestar</div>
+        <div>
+            <span class="badge-fhir">✓ Seguridad</span>
+            <span class="badge-fhir">✓ Escalabilidad</span>
+            <span class="badge-fhir">✓ FHIR R4</span>
+            <span class="badge-fhir">✓ Interoperabilidad</span>
+            <span class="badge-fhir">✓ Data-Driven</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="intro">
+            <p><strong>Life's Essential 8</strong> es la guía de la American Heart Association que detalla 8 componentes clave para mejorar y mantener tu salud cardiovascular, divididos en hábitos de vida (Nutrición, actividad física, sueño y no fumar) y marcadores de salud (Circunferencia abdominal, presión arterial, colesterol y glucosa). Nuestras soluciones tecnológicas acompañan con <strong>datos en tiempo real y herramientas digitales</strong> adaptadas a tu momento actual.</p>
+        </div>
+
+        <!-- Grupo A -->
+        <div class="group-card group-a">
+            <div class="group-header">
+                <div class="group-icon">🌱</div>
+                <div class="group-title">
+                    <h2>Grupo A: Construyendo Bases Sólidas</h2>
+                    <div class="group-subtitle">Mujeres Jóvenes | Desarrollo Académico y Profesional</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">Tu foco cardiovascular</h3>
+                <ul>
+                    <li>Establecer hábitos de alimentación y ejercicio sostenibles</li>
+                    <li>Prevención temprana: conocer tus métricas base (presión, colesterol, glucemia)</li>
+                    <li>Balance entre estrés académico/profesional y sueño reparador</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">Soluciones Tech para ti</h3>
+                <ul class="tech-list">
+                    <li>
+                        <div class="tech-item" data-emoji="📱">
+                            <div>
+                                <div class="tech-name">App de Tracking Nutricional</div>
+                                <div class="tech-description">con IA que aprende tus preferencias</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="⌚">
+                            <div>
+                                <div class="tech-name">Wearables integrados</div>
+                                <div class="tech-description">Monitoreo de actividad física, sueño y estrés</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="📊">
+                            <div>
+                                <div class="tech-name">Dashboard Personal</div>
+                                <div class="tech-description">Visualiza tu evolución en los 8 pilares</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="🔔">
+                            <div>
+                                <div class="tech-name">Alertas preventivas</div>
+                                <div class="tech-description">Recordatorios inteligentes de hidratación, movimiento y descanso</div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Grupo B -->
+        <div class="group-card group-b">
+            <div class="group-header">
+                <div class="group-icon">🤰</div>
+                <div class="group-title">
+                    <h2>Grupo B: Salud Cardiovascular y Fertilidad</h2>
+                    <div class="group-subtitle">Mujeres Jóvenes | Programando Maternidad | Desarrollo Profesional</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">Tu foco cardiovascular</h3>
+                <ul>
+                    <li>Optimización: peso saludable, presión arterial controlada</li>
+                    <li>Manejo de glucemia (prevención de diabetes gestacional)</li>
+                    <li>Fortalecimiento cardiovascular para el embarazo</li>
+                    <li>Balance hormonal y salud metabólica</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">Soluciones Tech para ti</h3>
+                <ul class="tech-list">
+                    <li>
+                        <div class="tech-item" data-emoji="🩺">
+                            <div>
+                                <div class="tech-name">Telemonitoreo</div>
+                                <div class="tech-description">Control remoto de signos vitales</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="📈">
+                            <div>
+                                <div class="tech-name">Perfil Metabólico Digital</div>
+                                <div class="tech-description">Integración de laboratorios en tu historia clínica FHIR</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="💊">
+                            <div>
+                                <div class="tech-name">Gestión de Suplementación</div>
+                                <div class="tech-description">Recordatorios de ácido fólico, omega-3, vitaminas</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="👥">
+                            <div>
+                                <div class="tech-name">Teleconsulta Especializada</div>
+                                <div class="tech-description">Acceso a nutricionistas y cardiólogos perinatales</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="📲">
+                            <div>
+                                <div class="tech-name">Ciclo y Fertilidad</div>
+                                <div class="tech-description">Tracking avanzado con predicción basada en datos</div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Grupo C -->
+        <div class="group-card group-c">
+            <div class="group-header">
+                <div class="group-icon">🌸</div>
+                <div class="group-title">
+                    <h2>Grupo C: Navegando la Transición Hormonal</h2>
+                    <div class="group-subtitle">Mujeres Adultas | Menopausia | Desarrollo Profesional | Madres de Hijos Adultos</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">Tu foco cardiovascular</h3>
+                <ul>
+                    <li><strong>Riesgo aumentado post-menopausia:</strong> monitoreo intensivo de presión y colesterol</li>
+                    <li>Prevención de aumento de peso central (grasa abdominal)</li>
+                    <li>Densidad ósea y salud cardiovascular integrada</li>
+                    <li>Manejo de síntomas que afectan el sueño (sofocos, sudoración nocturna)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">Soluciones Tech para ti</h3>
+                <ul class="tech-list">
+                    <li>
+                        <div class="tech-item" data-emoji="🩺">
+                            <div>
+                                <div class="tech-name">Monitoreo Cardiovascular Domiciliario</div>
+                                <div class="tech-description">Tensiómetros y glucómetros conectados</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="🔥">
+                            <div>
+                                <div class="tech-name">App Manejo de Menopausia</div>
+                                <div class="tech-description">Tracking de síntomas, triggers y patrones</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="💪">
+                            <div>
+                                <div class="tech-name">Plataforma de Ejercicio Personalizado</div>
+                                <div class="tech-description">Rutinas adaptadas a tu condición hormonal</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="📊">
+                            <div>
+                                <div class="tech-name">Análisis Predictivo</div>
+                                <div class="tech-description">IA que detecta tendencias de riesgo cardiovascular</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="🧘">
+                            <div>
+                                <div class="tech-name">Programas de Gestión de Estrés</div>
+                                <div class="tech-description">Meditación guiada, biofeedback</div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Grupo D -->
+        <div class="group-card group-d">
+            <div class="group-header">
+                <div class="group-icon">🌟</div>
+                <div class="group-title">
+                    <h2>Grupo D: Longevidad Activa y Saludable</h2>
+                    <div class="group-subtitle">Mujeres Adultas 3era y 4ta Edad | Abuelas | Emprendedoras | Viajeras</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">Tu foco cardiovascular</h3>
+                <ul>
+                    <li>Prevención secundaria: manejo de condiciones existentes</li>
+                    <li>Adherencia terapéutica (medicación cardiovascular)</li>
+                    <li>Movilidad funcional y prevención de caídas</li>
+                    <li>Calidad de vida y autonomía</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">Soluciones Tech para ti</h3>
+                <ul class="tech-list">
+                    <li>
+                        <div class="tech-item" data-emoji="💊">
+                            <div>
+                                <div class="tech-name">Pastillero Inteligente</div>
+                                <div class="tech-description">Recordatorios automáticos y adherencia monitoreada</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="🚨">
+                            <div>
+                                <div class="tech-name">Sistema de Alerta Médica</div>
+                                <div class="tech-description">Detección de anomalías cardíacas en tiempo real</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="👨‍⚕️">
+                            <div>
+                                <div class="tech-name">Telemedicina Geriátrica</div>
+                                <div class="tech-description">Consultas desde casa con especialistas</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="🏃‍♀️">
+                            <div>
+                                <div class="tech-name">Programa de Activación Física Supervisada</div>
+                                <div class="tech-description">Ejercicios seguros y monitoreados</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="👪">
+                            <div>
+                                <div class="tech-name">Círculo de Cuidado Digital</div>
+                                <div class="tech-description">Tus familiares conectados con tu salud (con tu autorización)</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="tech-item" data-emoji="✈️">
+                            <div>
+                                <div class="tech-name">Modo Viajera</div>
+                                <div class="tech-description">Localiza servicios médicos, accede a tu historia clínica en cualquier lugar</div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h3>Tu Salud, Tus Datos, Tus Decisiones</h3>
+            <p>Porque cada mujer merece tecnología que la entienda, la cuide y la empodere en cada etapa de su vida.</p>
+            <a href="https://mujer.epa-bienestar.com.ar/" class="cta-button">Ingresar al Programa MUJER</a>
+        </div>
+    </div>
+</body>
+</html>
